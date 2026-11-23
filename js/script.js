@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         help: 'Available commands:\n  about     - Brief biography\n  skills    - Core technical competencies\n  projects  - Highlighted project summary\n  contact   - Get email, phone, and links\n  clear     - Clean the screen',
         about: 'Talak Patel | Web Frontend Engineer @ Canonical\n-----------------------------------------------\nBSc Software Engineering graduate from USIU-Africa.\nFocused on building responsive, highly accessible interfaces for the Ubuntu-ecosystem.\nPassionate about React/Next.js, performance optimization, and clean fintech-grade integrations.',
         skills: 'Technical Skills:\n  - Frontend & Mobile: Flutter, Dart, iOS, Next.js, React.js, JavaScript, WordPress\n  - Backend/DB: Python, SQL, REST APIs, Supabase, Firebase\n  - Integrations: M-Pesa Daraja API, FinTech Security, Vercel, Stripe\n  - Tools: Xcode, Android Studio, GitHub Copilot, OpenAI API, Asana, Jira',
-        projects: 'Highlighted Projects:\n  - Zenka Loan App iOS (Contract Shipped) - Flutter FinTech app with Android parity\n  - Kinetic Claims (Launching Nov 2026) - Insurance claims management platform\n  - Saikan Cleaning App (Launching Jan 2027) - Flutter booking application\n  - dplfestive.com (Active Maintenance) - Events platform\n  - afriqueexplorer.com (Active Maintenance) - Supabase travel platform\n  Run command "projects" or click on the Portfolio section below to see details!',
+        projects: 'Highlighted Projects:\n  - Kinetic Claims (Launching Nov 2026) - Insurance claims management platform\n  - Saikan Cleaning App (Launching Jan 2027) - Flutter booking application\n  - dplfestive.com (Active Maintenance) - Events platform\n  - afriqueexplorer.com (Active Maintenance) - Supabase travel platform\n  Run command "projects" or click on the Portfolio section below to see details!',
         contact: 'Get in Touch:\n  - Email: talakp39@gmail.com\n  - Phone: +254 715 591 405 / +254 737 470 584\n  - Location: Nairobi, Kenya (Remote availability)\n  - Swahili/English/Hindi bilingual support.'
     };
 
@@ -212,22 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             linkText: 'Visit Website',
             url: 'https://robotcafe.co.ke'
-        },
-        'zenka-loan-app': {
-            title: 'Zenka Loan App (iOS)',
-            status: 'Completed (Contract Handover)',
-            statusClass: 'status-completed',
-            tech: ['Flutter', 'Dart', 'iOS', 'RESTful APIs', 'FinTech Security', 'M-Pesa API', 'Android Parity', 'Knowledge Transfer'],
-            desc: 'Contracted to develop the official Zenka Loan application for iOS from A to Z using Flutter, achieving 100% feature and workflow parity with their flagship Android application. Conducted comprehensive technical training and documentation for the internal team taking over.',
-            features: [
-                'Architected and engineered the iOS app using Flutter from scratch to production with 100% Android feature parity',
-                'Built end-to-end loan application lifecycle: loan amount calculators, KYC validation, credit evaluation, and instant disbursement',
-                'Integrated secure Safaricom M-Pesa Daraja repayment APIs with automated callback verification and balance reconciliation',
-                'Implemented bank-grade client security, biometrics (Face ID / Touch ID), encrypted token management, and secure API handshakes',
-                'Conducted structured knowledge-transfer sessions, code walkthroughs, and technical documentation to train the internal engineering team'
-            ],
-            linkText: 'Contract Handover Complete',
-            url: '#'
         },
         'regisrestaurant.co.ke': {
             title: 'regisrestaurant.co.ke',
