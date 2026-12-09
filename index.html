@@ -1,767 +1,774 @@
-﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <!-- Site designed and built by Talak Patel -->
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Talak Patel, Web Frontend & Mobile Engineer at Canonical. BSc Software Engineering, specialized in Flutter, Dart, iOS, Next.js, React, Supabase, and M-Pesa integrations.">
-    <meta name="keywords" content="Talak Patel, Frontend Engineer, Mobile Developer, Flutter, Dart, iOS, React Developer, Next.js, Supabase, M-Pesa Daraja API, Kenya Software Engineer">
-    <meta name="author" content="Talak Patel">
-    
-    <title>Talak Patel | Web & Mobile Engineer Portfolio</title>
-    
-    <!-- Favicon (Inline SVG for modern & lightweight delivery) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366f1%22/><text x=%2250%22 y=%2272%22 font-size=%2260%22 font-weight=%22bold%22 font-family=%22sans-serif%22 fill=%22white%22 text-anchor=%22middle%22>T</text></svg>">
-    
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Theme Initializer (Blocks FOUC) -->
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talak Patel, frontend engineer in Nairobi</title>
+  <meta name="description" content="Talak Patel is a frontend engineer at Canonical, based in Nairobi, building accessible, fast web interfaces. Latest project: JengaQS, priced bills of quantities and supplier quotes for builders in Kenya, Uganda and Tanzania.">
+  <meta name="author" content="Talak Patel">
+  <link rel="canonical" href="https://borrowedorange.github.io/">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F1F4F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D2A47" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://borrowedorange.github.io/">
+  <meta property="og:title" content="Talak Patel, frontend engineer in Nairobi">
+  <meta property="og:description" content="Accessible, fast web interfaces at Canonical. Latest project: JengaQS, from construction drawings to priced bills of quantities.">
+  <meta property="og:image" content="https://borrowedorange.github.io/assets/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Talak Patel, set in large type with a dimension line measuring its width.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    /* Runs before first paint: pick the theme so the page never flashes the wrong one. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Talak Patel",
+    "url": "https://borrowedorange.github.io/",
+    "image": "https://borrowedorange.github.io/assets/images/talak-960.jpg",
+    "jobTitle": "Web Frontend Engineer",
+    "worksFor": { "@type": "Organization", "name": "Canonical" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "United States International University-Africa" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+    "email": "mailto:talakp39@gmail.com",
+    "knowsLanguage": ["en", "sw", "hi", "gu", "fr"],
+    "knowsAbout": ["Frontend engineering", "Web accessibility", "React", "Next.js", "Supabase", "M-Pesa Daraja API"],
+    "sameAs": ["https://www.linkedin.com/in/talak-patel-37a824293/", "https://github.com/BorrowedOrange"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header / Navigation -->
-    <header>
-        <div class="nav-container">
-            <a href="#home" class="logo">
-                Talak Patel<span class="logo-dot"></span>
-            </a>
-            
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-            
-            <div class="controls">
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle visual theme">
-                    <!-- Moon icon (shows in dark mode, triggers light) -->
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                    </svg>
-                    <!-- Sun icon (shows in light mode, triggers dark) -->
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-                    </svg>
-                </button>
-                <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 6px;">Hire Me</a>
-            </div>
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">Talak Patel</a>
+
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+        <span class="menu-button-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <div class="site-menu" id="site-menu" data-menu>
+        <nav aria-label="Sections">
+          <ul class="nav-list">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button class="toggle" type="button" aria-pressed="false" data-measure-toggle hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2m-8 7 2 2"/></svg>
+            Measure
+          </button>
+          <button class="toggle" type="button" aria-pressed="false" data-theme-toggle hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path class="icon-fill" d="M20.5 3.5v17h-17z"/></svg>
+            Blueprint
+          </button>
         </div>
-    </header>
-
-    <!-- Main Content -->
-    <main>
-        
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container hero-grid">
-                <div class="hero-left">
-                    <div class="status-badge">
-                        <span class="status-dot"></span>
-                        Currently Web Frontend Engineer @ Canonical
-                    </div>
-                    
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="gradient-text">Talak Patel</span>
-                    </h1>
-                    
-                    <h2 style="font-size: 2rem; font-weight: 500; font-family: var(--font-primary);">
-                        Building high-performance interfaces
-                    </h2>
-                    
-                    <p class="hero-description">
-                        I specialize in creating responsive, fully accessible web frontend architectures and high-performance cross-platform mobile apps (Flutter, Dart, iOS, Next.js, React, Supabase, M-Pesa).
-                    </p>
-                    
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">
-                            Explore Projects
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-
-                    <!-- Interactive Terminal Emulator -->
-                    <div class="terminal-widget reveal">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="terminal-dot dot-red"></span>
-                                <span class="terminal-dot dot-yellow"></span>
-                                <span class="terminal-dot dot-green"></span>
-                            </div>
-                            <div class="terminal-title">guest@talakpatel: ~</div>
-                            <div style="width: 42px;"></div>
-                        </div>
-                        <div class="terminal-body" id="terminal-body">
-                            <!-- JS prints welcome output here -->
-                            <div class="terminal-input-line">
-                                <span class="terminal-prompt">guest@talakpatel:~$</span>
-                                <input type="text" id="terminal-input" class="terminal-input" placeholder="Type command here..." autofocus autocomplete="off">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-right">
-                    <div class="photo-frame-container">
-                        <div class="photo-glow-back"></div>
-                        <div class="photo-frame">
-                            <img src="assets/images/profile.jpg" alt="Talak Patel Profile Photo">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-subtitle">01 . Background</span>
-                    <h2 class="section-title">Who is Talak?</h2>
-                    <p class="section-desc">A deep dive into my professional values, technical drive, and credentials.</p>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-text reveal">
-                        <p class="about-highlight">
-                            I am a Frontend Engineer dedicated to writing semantic, accessible, and structured code that performs under pressure.
-                        </p>
-                        <p>
-                            Graduated with a BSc in Software Engineering from United States International University (USIU-Africa) in Nairobi, Kenya, I combine my academic base and deep expertise in REST APIs with industry exposure. Working with enterprise systems like Canonical's Ubuntu ecosystem has trained me in testing, strict code compliance, and modern UX patterns.
-                        </p>
-                        <p>
-                            From building custom e-commerce applications to integrating Safaricom's M-Pesa payments for regional markets, I enjoy engineering end-to-end solutions that resolve direct consumer problems. I operate fluently across Swahili, English, Hindi, and Gujarati.
-                        </p>
-                    </div>
-
-                    <div class="about-stats reveal">
-                        <a href="#projects" class="stat-card">
-                            <span class="stat-num">15+</span>
-                            <h3 class="stat-title">Full Stack Projects</h3>
-                            <p class="stat-desc">Completed and successfully deployed systems</p>
-                        </a>
-                        <a href="#projects" class="stat-card">
-                            <span class="stat-num">3+</span>
-                            <h3 class="stat-title">Mobile & iOS Apps</h3>
-                            <p class="stat-desc">Production Flutter & mobile applications built and shipped</p>
-                        </a>
-                        <a href="#experience" class="stat-card">
-                            <span class="stat-num">80+</span>
-                            <h3 class="stat-title">Consulting Clients</h3>
-                            <p class="stat-desc">Optimized e-commerce & digital operations</p>
-                        </a>
-                        <a href="#experience" class="stat-card">
-                            <span class="stat-num">4+</span>
-                            <h3 class="stat-title">Years Experience</h3>
-                            <p class="stat-desc">Operating as a professional software engineer</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="experience" style="background-color: var(--bg-secondary);">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-subtitle">02 . Journey</span>
-                    <h2 class="section-title">Work Experience</h2>
-                    <p class="section-desc">A brief breakdown of where I have contributed code and delivered results.</p>
-                </div>
-
-                <div class="experience-container reveal">
-                    <div class="experience-timeline">
-                        
-                        <!-- Canonical -->
-                        <div class="timeline-item active">
-                            <div class="timeline-dot-wrapper">
-                                <span class="timeline-dot-inner"></span>
-                            </div>
-                            <div class="timeline-content">
-                                <div class="timeline-header-flex">
-                                    <div>
-                                        <h3 class="role-title">Web Frontend Engineer</h3>
-                                        <span class="company-name">Canonical</span>
-                                    </div>
-                                    <span class="role-duration">June 2025 – Present</span>
-                                </div>
-                                <span class="role-location">Nairobi, Kenya (Remote)</span>
-                                <ul class="role-bullets">
-                                    <li>Designed and built responsive, accessible web interfaces for Ubuntu-ecosystem products, ensuring 99%+ browser support coverage.</li>
-                                    <li>Developed 15+ reusable React.js UI component libraries, reducing component scaffolding time by 20% across 3 teams.</li>
-                                    <li>Collaborated with cross-functional teams of 8+ engineers to deliver production-ready API interfaces on schedule.</li>
-                                    <li>Improved Lighthouse accessibility scores from 68 to 91 through extensive audits, structural repairs, and clean design patterns.</li>
-                                    <li>Enforced coding standards by participating in 100+ critical code reviews and engineering team workflows.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-
-                        <!-- Badili Kenya -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot-wrapper">
-                                <span class="timeline-dot-inner"></span>
-                            </div>
-                            <div class="timeline-content">
-                                <div class="timeline-header-flex">
-                                    <div>
-                                        <h3 class="role-title">Web Developer & Digital Consultant</h3>
-                                        <span class="company-name">Badili Kenya</span>
-                                    </div>
-                                    <span class="role-duration">Nov 2022 – May 2025</span>
-                                </div>
-                                <span class="role-location">Nairobi, Kenya</span>
-                                <ul class="role-bullets">
-                                    <li>Directed front-end website maintenance, custom landing page development, and UI/UX optimization (~70% allocation), enhancing page speed, cross-device responsiveness, and conversion rates.</li>
-                                    <li>Engineered e-commerce product catalog architectures and checkout funnels, integrating tracking scripts, analytics tools, and third-party API services.</li>
-                                    <li>Conducted technical SEO audits, Core Web Vitals optimization, and regular security updates to maximize organic search visibility and platform reliability.</li>
-                                    <li>Consulted on digital growth strategies and social media marketing (~30% allocation), managing targeted Meta Ads and Google Ads campaigns while analyzing GA4 conversion funnels.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Revolut -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot-wrapper">
-                                <span class="timeline-dot-inner"></span>
-                            </div>
-                            <div class="timeline-content">
-                                <div class="timeline-header-flex">
-                                    <div>
-                                        <h3 class="role-title">Software Engineering Intern</h3>
-                                        <span class="company-name">Revolut</span>
-                                    </div>
-                                    <span class="role-duration">May 2022 – Oct 2022</span>
-                                </div>
-                                <span class="role-location">EMEA Region (Remote)</span>
-                                <ul class="role-bullets">
-                                    <li>Contributed to backend microservices tooling using Python and Kotlin within a distributed financial engineering scrum team.</li>
-                                    <li>Designed and tested RESTful API endpoints for secure database interactions and product reliability.</li>
-                                    <li>Optimized SQL transaction queries in alignment with the data pipelines infrastructure.</li>
-                                    <li>Gained exposure to PCI-DSS compliance regulations, secure key storage, and financial tokenization patterns.</li>
-                                    <li>Supported QA automation and user story test cycles to minimize production release bugs.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Showcase Section -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-subtitle">03 . Portfolio</span>
-                    <h2 class="section-title">Projects Showcase</h2>
-                    <p class="section-desc">Explore projects covering custom web architectures, e-commerce networks, and integrations.</p>
-                </div>
-
-                <!-- Filters -->
-                <div class="portfolio-filters reveal">
-                    <button class="filter-btn active" data-filter="all">All Projects</button>
-                    <button class="filter-btn" data-filter="mobile">Mobile & iOS Apps</button>
-                    <button class="filter-btn" data-filter="react">React / Next.js</button>
-                    <button class="filter-btn" data-filter="supabase">Supabase / Backend</button>
-                    <button class="filter-btn" data-filter="cms">CMS & WordPress</button>
-                </div>
-
-                <!-- Projects Grid -->
-                <div class="projects-grid reveal">
-                    
-
-                    <!-- Kinetic Claims -->
-                    <div class="project-card" data-category="mobile supabase react">
-                        <div class="project-meta">
-                            <span class="project-status status-upcoming">
-                                <span class="pulse-dot"></span>
-                                Launching Nov 2026
-                            </span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">InsurTech • Verification Portal</span>
-                            <h3 class="project-title">Kinetic Claims</h3>
-                            <p class="project-description">High-performance claims management dashboard. Accelerating document verification, processing pipelines, and supervisor review portals. Scheduled to launch in November 2026.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">Flutter</span>
-                                <span class="project-tag">Supabase</span>
-                                <span class="project-tag">API Design</span>
-                                <span class="project-tag">Document AI</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <span class="project-launch-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
-                                Launching Nov 2026
-                            </span>
-                            <button class="project-more" data-project-id="kinetic-claims">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Saikan Cleaning -->
-                    <div class="project-card" data-category="mobile supabase">
-                        <div class="project-meta">
-                            <span class="project-status status-upcoming">
-                                <span class="pulse-dot"></span>
-                                Launching Jan 2027
-                            </span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">On-Demand • Mobile App</span>
-                            <h3 class="project-title">Saikan Cleaning App</h3>
-                            <p class="project-description">Cross-platform cleaning service app built with Flutter (iOS & Android). Features Supabase auth, DB, real-time queues, and M-Pesa Daraja. Scheduled to launch in January 2027.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">Flutter</span>
-                                <span class="project-tag">iOS / Android</span>
-                                <span class="project-tag">Supabase</span>
-                                <span class="project-tag">M-Pesa API</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <span class="project-launch-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
-                                Launching Jan 2027
-                            </span>
-                            <button class="project-more" data-project-id="saikan-cleaning">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Afrique Explorer -->
-                    <div class="project-card" data-category="supabase">
-                        <div class="project-meta">
-                            <span class="project-status status-maintenance">Active Maintenance</span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">Travel • Web Platform</span>
-                            <h3 class="project-title">afriqueexplorer.com</h3>
-                            <p class="project-description">Tourism and activity discovery engine built on Supabase, optimized for lightning-fast queries, dynamic rendering, and high SEO metrics.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">HTML5/JS</span>
-                                <span class="project-tag">Firebase</span>
-                                <span class="project-tag">SEO Audit</span>
-                                <span class="project-tag">UI Design</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://afriqueexplorer.com" target="_blank" rel="noopener" class="project-link">
-                                afriqueexplorer.com <span>↗</span>
-                            </a>
-                            <button class="project-more" data-project-id="afriqueexplorer.com">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- DPL Festive -->
-                    <div class="project-card" data-category="cms">
-                        <div class="project-meta">
-                            <span class="project-status status-maintenance">Active Maintenance</span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">Events • Ticketing CMS</span>
-                            <h3 class="project-title">dplfestive.com</h3>
-                            <p class="project-description">E-commerce event booking system. Custom front-end layout communicating with local administrative CMS APIs for real-time ticket sales.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">JavaScript</span>
-                                <span class="project-tag">CSS Grid</span>
-                                <span class="project-tag">CMS API</span>
-                                <span class="project-tag">Security</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://dplfestive.com" target="_blank" rel="noopener" class="project-link">
-                                dplfestive.com <span>↗</span>
-                            </a>
-                            <button class="project-more" data-project-id="dplfestive.com">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Momentum -->
-                    <div class="project-card" data-category="react">
-                        <div class="project-meta">
-                            <span class="project-status status-maintenance">Active Maintenance</span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">Sports League • Portal</span>
-                            <h3 class="project-title">mom3ntum.com</h3>
-                            <p class="project-description">Sports club and league client dashboard. Syncs match fixtures, team data, standings, and member registration directly with My Club Manager API.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">React.js</span>
-                                <span class="project-tag">REST API</span>
-                                <span class="project-tag">Bootstrap</span>
-                                <span class="project-tag">Dashboard</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://mom3ntum.com" target="_blank" rel="noopener" class="project-link">
-                                mom3ntum.com <span>↗</span>
-                            </a>
-                            <button class="project-more" data-project-id="mom3ntum.com">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Robot Cafe -->
-                    <div class="project-card" data-category="cms">
-                        <div class="project-meta">
-                            <span class="project-status status-maintenance">Active Maintenance</span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">Hospitality • Dining</span>
-                            <h3 class="project-title">robotcafe.co.ke</h3>
-                            <p class="project-description">WordPress dining catalog. Features custom responsive theming, integrated table allocation reservation plugins, and database security hardening.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">WordPress</span>
-                                <span class="project-tag">PHP</span>
-                                <span class="project-tag">Theming</span>
-                                <span class="project-tag">Security</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://robotcafe.co.ke" target="_blank" rel="noopener" class="project-link">
-                                robotcafe.co.ke <span>↗</span>
-                            </a>
-                            <button class="project-more" data-project-id="robotcafe.co.ke">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                    <!-- Regis Restaurant -->
-                    <div class="project-card" data-category="cms">
-                        <div class="project-meta">
-                            <span class="project-status status-completed">Completed</span>
-                        </div>
-                        <div class="project-body">
-                            <span class="project-category-label">Hospitality • Branding</span>
-                            <h3 class="project-title">regisrestaurant.co.ke</h3>
-                            <p class="project-description">Premium hospitality platform incorporating bespoke visual branding design systems and administrative CMS management tools.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">Branding</span>
-                                <span class="project-tag">CMS Admin</span>
-                                <span class="project-tag">Responsive</span>
-                                <span class="project-tag">CSS3</span>
-                            </div>
-                        </div>
-                        <div class="project-footer">
-                            <a href="https://regisrestaurant.co.ke" target="_blank" rel="noopener" class="project-link">
-                                regisrestaurant.co.ke <span>↗</span>
-                            </a>
-                            <button class="project-more" data-project-id="regisrestaurant.co.ke">Details <span>+</span></button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="skills" style="background-color: var(--bg-secondary);">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-subtitle">04 . Competencies</span>
-                    <h2 class="section-title">Skills & Languages</h2>
-                    <p class="section-desc">A categorized index of languages, tools, and technical frameworks I work with.</p>
-                </div>
-
-                <div class="skills-grid">
-                    
-                    <!-- Left: Tech categories -->
-                    <div class="skills-left reveal">
-                        
-                        <!-- Technical Stack -->
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                                Technical Stack
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-pill">Flutter</span>
-                                <span class="skill-pill">Dart</span>
-                                <span class="skill-pill">Next.js</span>
-                                <span class="skill-pill">React.js</span>
-                                <span class="skill-pill">JavaScript</span>
-                                <span class="skill-pill">TypeScript</span>
-                                <span class="skill-pill">Python</span>
-                                <span class="skill-pill">SQL</span>
-                                <span class="skill-pill">REST APIs</span>
-                                <span class="skill-pill">Supabase</span>
-                                <span class="skill-pill">Firebase</span>
-                                <span class="skill-pill">M-Pesa Daraja API</span>
-                                <span class="skill-pill">WordPress</span>
-                                <span class="skill-pill">Git / GitHub</span>
-                                <span class="skill-pill">Docker</span>
-                            </div>
-                        </div>
-
-                        <!-- Tools & Platforms -->
-                        <div class="skill-category">
-                            <h3 class="category-title">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-                                Tools & Workflows
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-pill">Xcode</span>
-                                <span class="skill-pill">Cursor / VS Code</span>
-                                <span class="skill-pill">Vercel AI SDK</span>
-                                <span class="skill-pill">OpenAI API</span>
-                                <span class="skill-pill">LangChain</span>
-                                <span class="skill-pill">GitHub Copilot</span>
-                                <span class="skill-pill">Prompt Engineering</span>
-                                <span class="skill-pill">Asana / Jira</span>
-                                <span class="skill-pill">Notion / Trello</span>
-                                <span class="skill-pill">Google Analytics 4</span>
-                                <span class="skill-pill">Meta Ads Manager</span>
-                                <span class="skill-pill">Adobe Creative Suite</span>
-                                <span class="skill-pill">Canva</span>
-                                <span class="skill-pill">Figma</span>
-                                <span class="skill-pill">Claude MCP</span>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Right: Languages & Interests -->
-                    <div class="skills-right reveal">
-                        
-                        <!-- Languages Card -->
-                        <div class="languages-card">
-                            <h3 class="category-title" style="border-bottom: none; margin-bottom: 1rem;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                                Languages
-                            </h3>
-                            
-                            <div class="lang-item">
-                                <div class="lang-info">
-                                    <span class="lang-name">English</span>
-                                    <span class="lang-level">Fluent</span>
-                                </div>
-                                <div class="lang-bar">
-                                    <div class="lang-progress" style="width: 95%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="lang-item">
-                                <div class="lang-info">
-                                    <span class="lang-name">Swahili</span>
-                                    <span class="lang-level">Fluent</span>
-                                </div>
-                                <div class="lang-bar">
-                                    <div class="lang-progress" style="width: 95%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="lang-item">
-                                <div class="lang-info">
-                                    <span class="lang-name">Hindi</span>
-                                    <span class="lang-level">Fluent</span>
-                                </div>
-                                <div class="lang-bar">
-                                    <div class="lang-progress" style="width: 90%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="lang-item">
-                                <div class="lang-info">
-                                    <span class="lang-name">Gujarati</span>
-                                    <span class="lang-level">Fluent</span>
-                                </div>
-                                <div class="lang-bar">
-                                    <div class="lang-progress" style="width: 90%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="lang-item">
-                                <div class="lang-info">
-                                    <span class="lang-name">French</span>
-                                    <span class="lang-level">Beginner</span>
-                                </div>
-                                <div class="lang-bar">
-                                    <div class="lang-progress" style="width: 30%;"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Interests Card -->
-                        <div class="languages-card" style="margin-top: 1rem;">
-                            <h3 class="category-title" style="border-bottom: none; margin-bottom: 1.5rem;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                                Fields of Interest
-                            </h3>
-                            <div class="skills-list">
-                                <span class="skill-pill" style="border-color: var(--accent-secondary);">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                                    Fintech
-                                </span>
-                                <span class="skill-pill" style="border-color: var(--accent-secondary);">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-                                    AI / ML
-                                </span>
-                                <span class="skill-pill" style="border-color: var(--accent-secondary);">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                                    Open Source
-                                </span>
-                                <span class="skill-pill" style="border-color: var(--accent-secondary);">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                                    Web3
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container contact-container">
-                <div class="section-header reveal">
-                    <span class="section-subtitle">05 . Interaction</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                    <p class="section-desc">Have a project or a frontend opening? Reach out via form or direct copy below.</p>
-                </div>
-
-                <div class="contact-card reveal">
-                    <div class="contact-left">
-                        <div>
-                            <h3 class="contact-title">Let's talk!</h3>
-                            <p class="contact-desc">Open for remote contracts and local collaboration in Nairobi.</p>
-                        </div>
-                        
-                        <div class="contact-methods">
-                            <!-- Email -->
-                            <div class="contact-method-item">
-                                <div class="contact-method-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                                </div>
-                                <div class="contact-method-details">
-                                    <span class="contact-method-label">Email</span>
-                                    <span class="contact-method-val">talakp39@gmail.com</span>
-                                    <button class="copy-btn" data-copy="talakp39@gmail.com">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                        Copy Email
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Phone -->
-                            <div class="contact-method-item">
-                                <div class="contact-method-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                </div>
-                                <div class="contact-method-details">
-                                    <span class="contact-method-label">Phones</span>
-                                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.25rem;">
-                                        <div>
-                                            <a href="tel:+254737470584" class="contact-method-val" style="display: inline-block;">+254 737 470 584</a>
-                                            <div style="display: flex; gap: 0.75rem; margin-top: 0.15rem;">
-                                                <a href="tel:+254737470584" class="call-btn" style="margin: 0; padding: 0.1rem 0;">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Call
-                                                </a>
-                                                <a href="https://wa.me/254737470584" target="_blank" rel="noopener" class="whatsapp-btn" style="margin: 0; padding: 0.1rem 0;">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> WhatsApp
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <a href="tel:+254715591405" class="contact-method-val" style="display: inline-block;">+254 715 591 405</a>
-                                            <div style="display: flex; gap: 0.75rem; margin-top: 0.15rem;">
-                                                <a href="tel:+254715591405" class="call-btn" style="margin: 0; padding: 0.1rem 0;">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Call
-                                                </a>
-                                                <a href="https://wa.me/254715591405" target="_blank" rel="noopener" class="whatsapp-btn" style="margin: 0; padding: 0.1rem 0;">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> WhatsApp
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form -->
-                    <form id="contact-form" class="contact-right">
-                        <div class="form-group">
-                            <label for="form-name" class="form-label">Full Name</label>
-                            <input type="text" id="form-name" class="form-input" placeholder="Your name" required autocomplete="name">
-                        </div>
-                        <div class="form-group">
-                            <label for="form-email" class="form-label">Email Address</label>
-                            <input type="email" id="form-email" class="form-input" placeholder="you@example.com" required autocomplete="email">
-                        </div>
-                        <div class="form-group">
-                            <label for="form-msg" class="form-label">Message</label>
-                            <textarea id="form-msg" class="form-input" placeholder="Describe your project requirements..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 0.5rem; width: 100%;">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Project Modal overlay -->
-    <div id="project-modal" class="modal-overlay">
-        <div class="modal-content">
-            <button id="modal-close" class="modal-close" aria-label="Close modal window">&times;</button>
-            <h3 id="modal-title" class="modal-project-title">Project Name</h3>
-            <span id="modal-status" class="project-status">Active</span>
-            
-            <div class="modal-section" style="margin-top: 1rem;">
-                <h4 class="modal-section-title">Built With</h4>
-                <div id="modal-tech-list" class="project-tags"></div>
-            </div>
-
-            <div class="modal-section">
-                <h4 class="modal-section-title">Overview</h4>
-                <p id="modal-description" class="modal-section-desc"></p>
-            </div>
-
-            <div class="modal-section">
-                <h4 class="modal-section-title">Key Accomplishments</h4>
-                <ul id="modal-features" style="padding-left: 1.25rem; font-size: 0.95rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;"></ul>
-            </div>
-
-            <div class="modal-links">
-                <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">
-                    Visit Project Live <span>↗</span>
-                </a>
-            </div>
-        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <div class="footer-logo">Talak Patel<span class="logo-dot"></span></div>
-            <p class="footer-copy">© 2026 Talak Patel. All rights reserved.</p>
-            <div class="footer-socials">
-                <a href="https://borrowedorange.github.io" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub profile" title="GitHub - borrowedorange.github.io">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-                </a>
-                <a href="mailto:talakp39@gmail.com" class="footer-social-link" aria-label="Send email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </a>
-            </div>
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="wrap">
+        <div class="hero-measure" data-hero>
+          <div class="dim" aria-hidden="true" data-hero-dim>
+            <span class="dim-tick"></span><span class="dim-tick dim-tick-end"></span>
+            <span class="dim-label" data-hero-width>full width</span>
+          </div>
+          <h1 class="hero-name" id="hero-name"><span class="hero-name-text" data-hero-name>Talak Patel</span></h1>
+          <p class="hero-spec">
+            <span aria-hidden="true" data-hero-spec>Set in Archivo at 125% width, 800 weight</span>
+            <button class="text-button" type="button" data-measure-toggle hidden>Measure anything on this page</button>
+          </p>
         </div>
-    </footer>
 
-    <!-- App Mechanics -->
-    <script src="js/script.js"></script>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="lede">Frontend engineer at Canonical. I build web interfaces that load fast, work in every browser your users have, and hold up with a keyboard or a screen reader.</p>
+            <p>Outside Canonical I build websites and apps for Kenyan businesses. My latest project, <a href="#jengaqs">JengaQS</a>, turns construction drawings into priced bills of quantities for builders in Kenya, Uganda and Tanzania.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:talakp39@gmail.com">Email me</a>
+              <a class="btn" href="assets/Talak_Patel_CV.pdf" download>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+                Download résumé <span class="btn-note">PDF, 126&nbsp;KB</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="facts hero-facts">
+            <div>
+              <dt>Now</dt>
+              <dd>Web Frontend Engineer at Canonical</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Nairobi, Kenya <span class="local-time" data-local-time></span></dd>
+            </div>
+            <div>
+              <dt>Open to</dt>
+              <dd>Remote contracts and collaborations in Nairobi</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Work ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="view-title">
+          <h2 id="work-title">Work</h2>
+          <p class="view-note">10 projects</p>
+        </header>
+
+        <!-- JengaQS -->
+        <article class="feature" id="jengaqs" aria-labelledby="jenga-title">
+          <div class="feature-intro">
+            <p class="feature-meta"><span class="tag tag-accent">Latest project</span></p>
+            <h3 class="feature-title" id="jenga-title">JengaQS</h3>
+            <p class="feature-lede">Upload the drawings, get a priced bill of quantities. JengaQS covers measurement, costing, 24-hour supplier quotes, purchase orders and spend tracking for quantity surveyors and contractors in Kenya, Uganda and Tanzania.</p>
+            <ul class="ticks">
+              <li>Reads PDF, DWG, DXF and IFC drawings, plus survey CSVs</li>
+              <li>Suppliers reply on WhatsApp or through a no-password link</li>
+              <li>Works offline on site and syncs later</li>
+              <li>Regional price books, plus <span class="nw">M-Pesa</span> payments in Kenya</li>
+            </ul>
+            <a class="btn" href="https://jengaqs.co.ke" target="_blank" rel="noopener">
+              Visit jengaqs.co.ke
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-7 0h7v7"/></svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+
+          <div class="walkthrough" data-tabs>
+            <div class="steps" role="tablist" aria-label="How JengaQS works, step by step">
+              <button class="step" role="tab" type="button" id="jq-tab-1" aria-controls="jq-panel-1" aria-selected="true"><span class="bubble">1</span>Upload</button>
+              <button class="step" role="tab" type="button" id="jq-tab-2" aria-controls="jq-panel-2" aria-selected="false" tabindex="-1"><span class="bubble">2</span>Measure</button>
+              <button class="step" role="tab" type="button" id="jq-tab-3" aria-controls="jq-panel-3" aria-selected="false" tabindex="-1"><span class="bubble">3</span>Cost</button>
+              <button class="step" role="tab" type="button" id="jq-tab-4" aria-controls="jq-panel-4" aria-selected="false" tabindex="-1"><span class="bubble">4</span>Quotes</button>
+              <button class="step" role="tab" type="button" id="jq-tab-5" aria-controls="jq-panel-5" aria-selected="false" tabindex="-1"><span class="bubble">5</span>Spend</button>
+            </div>
+
+            <div class="screen" data-step="1" data-screen>
+              <div class="screen-bar">
+                <span>Sample project: 3-storey building</span>
+                <span class="screen-note">Illustration with sample figures</span>
+              </div>
+
+              <div class="screen-body">
+                <svg class="drawing" viewBox="0 0 430 340" aria-hidden="true" focusable="false">
+                  <defs>
+                    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/>
+                    </pattern>
+                  </defs>
+
+                  <!-- Floor plan: steps 1 to 3 -->
+                  <g class="v-plan">
+                    <g class="g-rooms">
+                      <rect x="64" y="64" width="143.5" height="212"/>
+                      <rect x="212.5" y="64" width="143.5" height="103.5"/>
+                      <rect x="212.5" y="172.5" width="143.5" height="103.5"/>
+                    </g>
+                    <g class="g-grid">
+                      <path d="M60 37V302M210 37V302M360 37V302M37 60H384M37 170H384M37 280H384"/>
+                    </g>
+                    <g class="g-bubbles">
+                      <circle cx="60" cy="26" r="11"/><text x="60" y="30">A</text>
+                      <circle cx="210" cy="26" r="11"/><text x="210" y="30">B</text>
+                      <circle cx="360" cy="26" r="11"/><text x="360" y="30">C</text>
+                      <circle cx="26" cy="60" r="11"/><text x="26" y="64">1</text>
+                      <circle cx="26" cy="170" r="11"/><text x="26" y="174">2</text>
+                      <circle cx="26" cy="280" r="11"/><text x="26" y="284">3</text>
+                    </g>
+                    <g class="g-walls">
+                      <path class="wall-outer" d="M60 60H100M150 60H250M310 60H360V120M360 150V280H150M110 280H60V240M60 190V60"/>
+                      <path class="wall-inner" d="M210 60V200M210 232V280M210 170H300M332 170H360"/>
+                    </g>
+                    <g class="g-openings">
+                      <rect x="100" y="56" width="50" height="8"/><path d="M100 60H150"/>
+                      <rect x="250" y="56" width="60" height="8"/><path d="M250 60H310"/>
+                      <rect x="356" y="120" width="8" height="30"/><path d="M360 120V150"/>
+                      <rect x="56" y="190" width="8" height="50"/><path d="M60 190V240"/>
+                      <path class="door" d="M110 280V240A40 40 0 0 1 150 280"/>
+                      <path class="door" d="M210 200H242A32 32 0 0 1 210 232"/>
+                      <path class="door" d="M300 170V138A32 32 0 0 1 332 170"/>
+                    </g>
+                    <g class="g-columns">
+                      <rect x="54" y="54" width="12" height="12"/><rect x="204" y="54" width="12" height="12"/><rect x="354" y="54" width="12" height="12"/>
+                      <rect x="54" y="164" width="12" height="12"/><rect x="204" y="164" width="12" height="12"/><rect x="354" y="164" width="12" height="12"/>
+                      <rect x="54" y="274" width="12" height="12"/><rect x="204" y="274" width="12" height="12"/><rect x="354" y="274" width="12" height="12"/>
+                    </g>
+                    <g class="g-labels">
+                      <text x="136" y="166">Shop</text><text class="area" x="136" y="181">43.2 m²</text>
+                      <text x="262" y="104">Office</text><text class="area" x="262" y="119">21.6 m²</text>
+                      <text x="294" y="236">Store</text><text class="area" x="294" y="251">21.6 m²</text>
+                    </g>
+                    <g class="g-dims">
+                      <path d="M60 312H360M56 316l8-8M206 316l8-8M356 316l8-8"/>
+                      <text x="135" y="306">5,400</text><text x="285" y="306">5,400</text>
+                      <path d="M60 334H360M56 338l8-8M356 338l8-8"/>
+                      <text x="210" y="328">10,800</text>
+                      <path d="M400 60V280M396 64l8-8M396 174l8-8M396 284l8-8"/>
+                      <text x="394" y="115" transform="rotate(-90 394 115)">4,000</text>
+                      <text x="394" y="225" transform="rotate(-90 394 225)">4,000</text>
+                    </g>
+                  </g>
+
+                  <!-- Supplier request: step 4 -->
+                  <g class="v-net">
+                    <path class="net-line is-in" d="M215 170L96 82"/>
+                    <path class="net-line is-in" d="M215 170L334 74"/>
+                    <path class="net-line is-in" d="M215 170L372 206"/>
+                    <path class="net-line is-in" d="M215 170L300 292"/>
+                    <path class="net-line is-wait" d="M215 170L108 286"/>
+                    <path class="net-line is-wait" d="M215 170L56 170"/>
+                    <rect class="net-site" x="203" y="158" width="24" height="24"/>
+                    <text class="net-site-label" x="215" y="199">Site</text>
+                    <g class="net-node is-in is-best"><circle cx="96" cy="82" r="13"/><text x="96" y="86">A</text><text class="net-quote" x="96" y="111">745</text></g>
+                    <g class="net-node is-in"><circle cx="334" cy="74" r="13"/><text x="334" y="78">B</text><text class="net-quote" x="334" y="103">760</text></g>
+                    <g class="net-node is-in"><circle cx="372" cy="206" r="13"/><text x="372" y="210">C</text><text class="net-quote" x="372" y="235">772</text></g>
+                    <g class="net-node is-in"><circle cx="300" cy="292" r="13"/><text x="300" y="296">D</text><text class="net-quote" x="300" y="321">790</text></g>
+                    <g class="net-node is-wait"><circle cx="108" cy="286" r="13"/><text x="108" y="290">E</text></g>
+                    <g class="net-node is-wait"><circle cx="56" cy="170" r="13"/><text x="56" y="174">F</text></g>
+                  </g>
+
+                  <!-- Budget: step 5 -->
+                  <g class="v-budget">
+                    <rect class="b-spent" x="40" y="150" width="126" height="44"/>
+                    <rect class="b-committed" x="166" y="150" width="140" height="44"/>
+                    <rect class="b-left" x="306" y="150" width="84" height="44"/>
+                    <g class="g-dims">
+                      <path d="M40 124H390M36 128l8-8M162 128l8-8M302 128l8-8M386 128l8-8M40 118V146M166 118V146M306 118V146M390 118V146"/>
+                      <text x="103" y="116">Spent 36%</text>
+                      <text x="236" y="116">Committed 40%</text>
+                      <text x="348" y="116">Left 24%</text>
+                      <path d="M40 222H390M36 226l8-8M386 226l8-8M40 198V230M390 198V230"/>
+                      <text x="215" y="244">Revised budget, with approved variations</text>
+                    </g>
+                  </g>
+                </svg>
+
+                <div class="panels">
+                  <div class="panel" role="tabpanel" id="jq-panel-1" aria-labelledby="jq-tab-1" tabindex="0">
+                    <h4 class="panel-title">Upload drawings</h4>
+                    <p class="panel-caption">Drop in plans, models and survey files. Grids, levels and dimensions are read automatically.</p>
+                    <ul class="rows">
+                      <li><span class="row-main">Ground floor plan.pdf</span><span class="row-sub">Vector PDF</span><span class="row-end ok">Read</span></li>
+                      <li><span class="row-main">Structure.ifc</span><span class="row-sub">1,284 elements</span><span class="row-end ok">Read</span></li>
+                      <li><span class="row-main">Site levels.csv</span><span class="row-sub">214 survey points</span><span class="row-end ok">Read</span></li>
+                      <li><span class="row-main">Sections.dwg</span><span class="row-sub">CAD drawing</span><span class="row-end ok">Read</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="panel" role="tabpanel" id="jq-panel-2" aria-labelledby="jq-tab-2" tabindex="0" hidden>
+                    <h4 class="panel-title">Measure</h4>
+                    <p class="panel-caption">Quantities are taken off element by element in EA SMM order, each traced back to its source sheet.</p>
+                    <table class="mini-table">
+                      <thead><tr><th scope="col">Item</th><th scope="col" class="num">Quantity</th><th scope="col">Sheet</th></tr></thead>
+                      <tbody>
+                        <tr><td>Excavation to trenches</td><td class="num">86.4 m³</td><td>S-101</td></tr>
+                        <tr><td>Concrete C25, frame and slabs</td><td class="num">212.0 m³</td><td>S-201</td></tr>
+                        <tr><td>High-yield reinforcement</td><td class="num">23.3 t</td><td>S-202</td></tr>
+                        <tr><td>Machine-cut stone walling, 200 mm</td><td class="num">1,148 m²</td><td>A-101</td></tr>
+                      </tbody>
+                    </table>
+                    <div class="range-check">
+                      <p>Sense check: reinforcement at <strong>110 kg/m³</strong>, inside the typical 80 to 160 kg/m³.</p>
+                      <div class="range" aria-hidden="true">
+                        <span class="range-band" style="--from: 0.4; --to: 0.8"></span>
+                        <span class="range-mark" style="--at: 0.55"></span>
+                        <span class="range-min">0</span><span class="range-max">200 kg/m³</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="panel" role="tabpanel" id="jq-panel-3" aria-labelledby="jq-tab-3" tabindex="0" hidden>
+                    <h4 class="panel-title">Cost</h4>
+                    <p class="panel-caption">Rates come from the regional price book: all-in rates for materials, labour, plant and waste.</p>
+                    <table class="mini-table">
+                      <thead><tr><th scope="col">Bill</th><th scope="col" class="num">KES</th></tr></thead>
+                      <tbody>
+                        <tr><td>Substructure</td><td class="num">1,248,000</td></tr>
+                        <tr><td>Frame and slabs</td><td class="num">3,106,500</td></tr>
+                        <tr><td>Walling</td><td class="num">1,476,200</td></tr>
+                        <tr><td>Finishes</td><td class="num">1,233,300</td></tr>
+                        <tr><td>Preliminaries, 10% of measured works</td><td class="num">706,400</td></tr>
+                      </tbody>
+                      <tfoot><tr><th scope="row">Total</th><td class="num">7,770,400</td></tr></tfoot>
+                    </table>
+                    <p class="panel-foot">Nairobi price book. Mombasa, Kampala, Mwanza and Dar es Salaam rates too.</p>
+                  </div>
+
+                  <div class="panel" role="tabpanel" id="jq-panel-4" aria-labelledby="jq-tab-4" tabindex="0" hidden>
+                    <h4 class="panel-title">Supplier quotes</h4>
+                    <p class="panel-caption">The materials list goes out as a 24-hour request for quotes to vetted suppliers nearby. Award item by item and issue purchase orders.</p>
+                    <p class="rfq-summary"><strong>Cement, 50 kg, 640 bags.</strong> Sent to 6 suppliers, 4 quotes in.</p>
+                    <table class="mini-table">
+                      <thead><tr><th scope="col">Supplier</th><th scope="col" class="num">KES per bag</th><th scope="col">Reply via</th></tr></thead>
+                      <tbody>
+                        <tr class="is-best"><td>A, Industrial Area</td><td class="num">745</td><td>WhatsApp</td></tr>
+                        <tr><td>B, Ruaraka</td><td class="num">760</td><td>Link</td></tr>
+                        <tr><td>C, Mlolongo</td><td class="num">772</td><td>WhatsApp</td></tr>
+                        <tr><td>D, Athi River</td><td class="num">790</td><td>Link</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="panel-foot">Awarded to A, the lowest quote. Purchase order PO-0042 issued.</p>
+                  </div>
+
+                  <div class="panel" role="tabpanel" id="jq-panel-5" aria-labelledby="jq-tab-5" tabindex="0" hidden>
+                    <h4 class="panel-title">Track spend</h4>
+                    <p class="panel-caption">Actual costs are recorded against LPOs, invoices or receipts. Approved variations adjust the budget.</p>
+                    <dl class="spend">
+                      <div><dt>Spent</dt><dd>36%</dd></div>
+                      <div><dt>Committed</dt><dd>40%</dd></div>
+                      <div><dt>Remaining</dt><dd>24%</dd></div>
+                    </dl>
+                    <table class="mini-table">
+                      <thead><tr><th scope="col">Record</th><th scope="col">For</th><th scope="col" class="num">KES</th></tr></thead>
+                      <tbody>
+                        <tr><td>LPO PO-0042</td><td>Cement, 640 bags</td><td class="num">476,800</td></tr>
+                        <tr><td>Invoice 118</td><td>Reinforcement, 8.2 t</td><td class="num">984,000</td></tr>
+                        <tr><td>Receipt</td><td>Site labour, week 6</td><td class="num">186,000</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kinetic Claims -->
+        <article class="feature feature-alt" id="kinetic-claims" aria-labelledby="kc-title">
+          <div class="feature-intro">
+            <p class="feature-meta"><span class="tag">InsurTech</span> <span>2026</span></p>
+            <h3 class="feature-title" id="kc-title">Kinetic Claims</h3>
+            <p class="feature-lede">A claims management portal that speeds up document verification for insurers. Policyholders submit claims and documents, adjusters verify them and supervisors sign off, each from their own dashboard.</p>
+            <ul class="ticks">
+              <li>Document and invoice uploads verified through a pipeline on Supabase Storage</li>
+              <li>Role-based dashboards for policyholders, adjusters and supervisors</li>
+              <li>REST API layer designed for fast reads and writes</li>
+            </ul>
+            <p class="stack-line"><span class="stack-label">Built with</span> Flutter, Supabase, API design, document AI</p>
+          </div>
+
+          <figure class="claim" aria-hidden="true">
+            <div class="claim-head">
+              <span class="claim-id">Claim 2041</span>
+              <span class="claim-role">Adjuster view</span>
+            </div>
+            <ol class="claim-track">
+              <li class="is-done"><span class="claim-dot"></span>Submitted</li>
+              <li class="is-done"><span class="claim-dot"></span>Documents checked</li>
+              <li class="is-current"><span class="claim-dot"></span>Adjuster review</li>
+              <li><span class="claim-dot"></span>Supervisor sign-off</li>
+            </ol>
+            <ul class="claim-docs">
+              <li><span>Claim form</span><span class="ok">Verified</span></li>
+              <li><span>Repair invoice</span><span class="ok">Verified</span></li>
+              <li><span>Photos, 6</span><span class="ok">Verified</span></li>
+              <li><span>ID document</span><span class="flag">Clearer scan requested</span></li>
+            </ul>
+            <div class="claim-actions">
+              <span class="fake-btn fake-btn-primary">Send for sign-off</span>
+              <span class="fake-btn">Request documents</span>
+            </div>
+            <p class="claim-note">Illustration of the adjuster's dashboard</p>
+          </figure>
+        </article>
+
+        <!-- Client builds -->
+        <div class="builds">
+          <header class="builds-head">
+            <h3 id="builds-title">Client builds</h3>
+            <p class="view-note">8 projects</p>
+          </header>
+          <div class="build-cols" aria-hidden="true">
+            <span>Project</span><span>What it is</span><span>Built with</span><span>Status</span>
+          </div>
+          <ul class="build-list">
+            <li class="build">
+              <h4 class="build-name">Saikan Cleaning Services app</h4>
+              <p class="build-what">Booking and payments app for a cleaning company serving homes, offices and industrial sites across Nairobi.</p>
+              <p class="build-stack">Flutter for iOS and Android, Supabase auth and real-time database, <span class="nw">M-Pesa</span> Daraja</p>
+              <p class="build-status"><span class="status status-progress">In progress, launching January 2027</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://wealthwaveinstitute.com" target="_blank" rel="noopener">wealthwaveinstitute.com<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Financial education platform with a live financial news feed and mobile payments.</p>
+              <p class="build-stack">Supabase (Postgres, auth, real-time), News API, <span class="nw">M-Pesa</span> Daraja</p>
+              <p class="build-status"><span class="status">Shipped</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://chineselivingroom.com" target="_blank" rel="noopener">chineselivingroom.com<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Restaurant site built end to end, from UI design to deployment, with table reservations and payments.</p>
+              <p class="build-stack">UI design, responsive build, reservations, <span class="nw">M-Pesa</span> Daraja</p>
+              <p class="build-status"><span class="status">Shipped</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://mom3ntum.com" target="_blank" rel="noopener">mom3ntum.com<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Sports club management platform with real-time team data, fixtures and member management.</p>
+              <p class="build-stack">My Club Manager API, custom UI and UX</p>
+              <p class="build-status"><span class="status status-live">Maintained</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://afriqueexplorer.com" target="_blank" rel="noopener">afriqueexplorer.com<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Travel and tourism platform with dynamic content, booking enquiry flows and SEO work.</p>
+              <p class="build-stack">Supabase backend and database</p>
+              <p class="build-status"><span class="status status-live">Maintained</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://dplfestive.com" target="_blank" rel="noopener">dplfestive.com<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">E-commerce and events platform. I look after its performance, security and content.</p>
+              <p class="build-stack">Custom front end, CMS integration</p>
+              <p class="build-status"><span class="status status-live">Maintained</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://robotcafe.co.ke" target="_blank" rel="noopener">robotcafe.co.ke<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Restaurant site with menu management and online reservations, kept patched and hardened.</p>
+              <p class="build-stack">WordPress, custom theme</p>
+              <p class="build-status"><span class="status status-live">Maintained</span></p>
+            </li>
+            <li class="build">
+              <h4 class="build-name"><a href="https://regisrestaurant.co.ke" target="_blank" rel="noopener">regisrestaurant.co.ke<span class="sr-only"> (opens in a new tab)</span></a></h4>
+              <p class="build-what">Full website build for a hospitality client, with their branding carried through.</p>
+              <p class="build-stack">Responsive design, CMS setup</p>
+              <p class="build-status"><span class="status">Shipped</span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="view-title">
+          <h2 id="experience-title">Experience</h2>
+          <p class="view-note" data-scale-note>Drawn to scale</p>
+        </header>
+
+        <figure class="timescale" data-timescale data-start="2022-01">
+          <div class="ts-plot">
+            <div class="ts-seg" data-from="2022-05" data-to="2022-10" style="--s: 0.0667; --e: 0.1667">
+              <span class="ts-name">Revolut</span>
+              <span class="ts-bar"></span>
+              <span class="ts-dur" data-duration>6 mo</span>
+            </div>
+            <div class="ts-seg" data-from="2024-02" data-to="2025-05" style="--s: 0.4167; --e: 0.6833">
+              <span class="ts-name">Badili Kenya</span>
+              <span class="ts-bar"></span>
+              <span class="ts-dur" data-duration>1 yr 4 mo</span>
+            </div>
+            <div class="ts-seg is-current" data-from="2025-06" data-to="now" style="--s: 0.6833; --e: 0.988">
+              <span class="ts-name">Canonical</span>
+              <span class="ts-bar"></span>
+              <span class="ts-dur" data-duration>1 yr 7 mo</span>
+            </div>
+          </div>
+          <div class="ts-axis" data-ts-axis aria-hidden="true"></div>
+          <figcaption class="sr-only">Timeline: Revolut internship from May to October 2022, Badili Kenya from February 2024 to May 2025, and Canonical from June 2025 to now.</figcaption>
+        </figure>
+
+        <ol class="roles">
+          <li class="role">
+            <div class="role-when">
+              <p><time datetime="2025-06">Jun 2025</time> to now</p>
+              <p>Remote, from Nairobi</p>
+            </div>
+            <div class="role-body">
+              <h3 class="role-title">Web Frontend Engineer <span class="role-org"><span class="sr-only"> at </span>Canonical</span></h3>
+              <ul class="ticks">
+                <li>Design and build responsive, accessible interfaces for Ubuntu-ecosystem products.</li>
+                <li>Ship reusable React components into Canonical's internal component library, cutting development time for new features and keeping the UI consistent across teams.</li>
+                <li>Refactor legacy front ends and contribute to internal developer tooling.</li>
+                <li>Connect interfaces to REST APIs and microservices, with error handling and state management that cut API-related UI errors.</li>
+                <li>Review code, write technical documentation, and turn design specs into production interfaces with cross-functional teams of 8+ engineers, delivering sprint commitments on time.</li>
+              </ul>
+
+              <div class="results">
+                <h4 class="results-title">Results so far</h4>
+                <figure class="lh-chart">
+                  <figcaption>Average Lighthouse accessibility score, before and after the refactors. Lighthouse rates 90 and above as good (hatched).</figcaption>
+                  <div class="lh-scale" aria-hidden="true">
+                    <span class="lh-band" style="--from: 0.9; --to: 1"></span>
+                    <span class="lh-span" style="--from: 0.68; --to: 0.91"><span class="lh-span-label">+23</span></span>
+                    <span class="lh-point lh-before" style="--at: 0.68"><span>68</span></span>
+                    <span class="lh-point lh-after" style="--at: 0.91"><span>91</span></span>
+                    <span class="lh-ticks"></span>
+                    <span class="lh-axis-label" style="--at: 0">0</span>
+                    <span class="lh-axis-label" style="--at: 0.5">50</span>
+                    <span class="lh-axis-label" style="--at: 0.9">90</span>
+                    <span class="lh-axis-label" style="--at: 1">100</span>
+                  </div>
+                  <p class="sr-only">Average score rose from 68 to 91 out of 100.</p>
+                </figure>
+                <table class="schedule">
+                  <tbody>
+                    <tr><th scope="row">Browser coverage</th><td>99%+ of target users, on Chrome, Firefox, Safari and Edge</td></tr>
+                    <tr><th scope="row">React components shipped</th><td>15+, used across 3 product teams</td></tr>
+                    <tr><th scope="row">Component scaffolding time</th><td>Cut by 20%</td></tr>
+                    <tr><th scope="row">Code reviews</th><td>100+</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-when">
+              <p><time datetime="2024-02">Feb 2024</time> to <time datetime="2025-05">May 2025</time></p>
+              <p>Nairobi</p>
+            </div>
+            <div class="role-body">
+              <h3 class="role-title">Social Media and <span class="nw">E-Commerce</span> Consultant <span class="role-org"><span class="sr-only"> at </span>Badili Kenya</span></h3>
+              <ul class="ticks">
+                <li>Ran e-commerce for refurbished tech devices on Jumia and Kilimall: listings, metadata and pricing tuned for search ranking and conversion.</li>
+                <li>Planned and ran paid campaigns in Meta Ads Manager and Google Ads, with audience segmentation and A/B tests, growing recurring sales and brand reach.</li>
+                <li>Tracked funnels in Google Analytics 4 and Meta Business Suite and adjusted campaigns in real time, raising click-through rates and lowering cost per acquisition.</li>
+                <li>Used platform analytics and CRM feedback to find drop-off points, improve product descriptions and increase repeat purchases.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="role">
+            <div class="role-when">
+              <p><time datetime="2022-05">May</time> to <time datetime="2022-10">Oct 2022</time></p>
+              <p>Remote, EMEA</p>
+            </div>
+            <div class="role-body">
+              <h3 class="role-title">Software Engineering Intern <span class="role-org"><span class="sr-only"> at </span>Revolut</span></h3>
+              <ul class="ticks">
+                <li>Built backend features for internal financial tooling in Python and Kotlin, in a microservices architecture with an agile, distributed team.</li>
+                <li>Designed and tested REST endpoints that made data more reliable and responses more consistent across consumer-facing features.</li>
+                <li>Wrote and optimised SQL with the data engineering team for high-volume transaction pipelines.</li>
+                <li>Worked to fintech security and compliance standards, including PCI-DSS principles, and supported QA and release documentation that reduced post-release bugs.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="education">
+          <h3 class="education-title">Education</h3>
+          <dl class="facts">
+            <div>
+              <dt>BSc Software Engineering</dt>
+              <dd>United States International University-Africa (USIU-Africa), Nairobi</dd>
+            </div>
+            <div>
+              <dt>IB Diploma</dt>
+              <dd>St. Mary's High School, Nairobi. Higher Level Mathematics, Information Technology and Physics.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="view-title">
+          <h2 id="about-title">About</h2>
+        </header>
+
+        <div class="about-grid">
+          <figure class="portrait">
+            <picture>
+              <source type="image/avif" srcset="assets/images/talak-480.avif 480w, assets/images/talak-960.avif 960w" sizes="(min-width: 900px) 360px, 80vw">
+              <source type="image/webp" srcset="assets/images/talak-480.webp 480w, assets/images/talak-960.webp 960w" sizes="(min-width: 900px) 360px, 80vw">
+              <img src="assets/images/talak-480.jpg" srcset="assets/images/talak-480.jpg 480w, assets/images/talak-960.jpg 960w" sizes="(min-width: 900px) 360px, 80vw" width="480" height="480" alt="Talak Patel, smiling, in glasses and a navy blazer." loading="lazy" decoding="async">
+            </picture>
+          </figure>
+
+          <div class="about-copy">
+            <p class="lede">I'm Talak. I work on the front end at Canonical, the company behind Ubuntu, building interfaces and the reusable React components that three product teams build on.</p>
+            <p>Before that I interned on Revolut's engineering team, writing Python and Kotlin services and SQL for transaction data, then spent over a year at Badili Kenya running e-commerce listings and paid campaigns. That work centred on what happens after launch: search ranking, conversion, and where people drop off.</p>
+            <p>I studied software engineering at USIU-Africa, after the IB Diploma at St. Mary's in Nairobi.</p>
+
+            <dl class="facts">
+              <div>
+                <dt>Languages</dt>
+                <dd>English, Kiswahili, <span lang="hi">हिन्दी</span> (Hindi) and <span lang="gu">ગુજરાતી</span> (Gujarati), all fluent. <span lang="fr">Français</span>, beginner.</dd>
+              </div>
+              <div>
+                <dt>Interested in</dt>
+                <dd>Fintech, AI and machine learning, open-source software, Web3</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="toolbox">
+          <h3 class="toolbox-title">Toolbox</h3>
+          <div class="toolbox-grid">
+            <div class="tool-group">
+              <h4>Front end</h4>
+              <p>HTML, CSS, JavaScript, React, Next.js, Flutter</p>
+            </div>
+            <div class="tool-group">
+              <h4>Data and APIs</h4>
+              <p>REST APIs, Supabase, Firebase, Python, SQL</p>
+            </div>
+            <div class="tool-group">
+              <h4>Payments</h4>
+              <p><span class="nw">M-Pesa</span> Daraja API</p>
+            </div>
+            <div class="tool-group">
+              <h4>Shipping</h4>
+              <p>Git and GitHub, Vercel, cPanel, WordPress</p>
+            </div>
+            <div class="tool-group">
+              <h4>AI-assisted development</h4>
+              <p>GitHub Copilot, Cursor, Claude, ChatGPT, Vercel AI SDK, OpenAI API, LangChain</p>
+            </div>
+            <div class="tool-group">
+              <h4>Growth and analytics</h4>
+              <p>Google Analytics 4, Meta Business Suite, Meta Ads Manager, Google Ads, HootSuite</p>
+            </div>
+            <div class="tool-group">
+              <h4>Design</h4>
+              <p>Adobe Creative Suite, Canva</p>
+            </div>
+            <div class="tool-group">
+              <h4>Teamwork</h4>
+              <p>Jira, Asana, Notion, Trello, Slack, Google Workspace</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="view-title">
+          <h2 id="contact-title">Contact</h2>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-direct">
+            <p class="lede">Tell me what you're building. I'm open to remote contracts and collaborations in Nairobi.</p>
+            <p class="contact-email">
+              <a href="mailto:talakp39@gmail.com">talakp39@gmail.com</a>
+              <button class="text-button" type="button" data-copy="talakp39@gmail.com" hidden>Copy address</button>
+            </p>
+            <ul class="contact-lines">
+              <li>
+                <span class="contact-number">+254 715 591 405</span>
+                <a href="tel:+254715591405">Call</a>
+                <a href="https://wa.me/254715591405" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-number">+254 737 470 584</span>
+                <a href="tel:+254737470584">Call</a>
+                <a href="https://wa.me/254737470584" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/talak-patel-37a824293/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="assets/Talak_Patel_CV.pdf" download>Résumé, PDF</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" action="https://formsubmit.co/talakp39@gmail.com" method="POST" novalidate data-contact-form>
+            <div class="field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error">
+              <p class="field-error" id="cf-name-error" data-error-for="cf-name"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email address</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error">
+              <p class="field-error" id="cf-email-error" data-error-for="cf-email"></p>
+            </div>
+            <div class="field">
+              <label for="cf-message">What are you building?</label>
+              <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-error"></textarea>
+              <p class="field-error" id="cf-message-error" data-error-for="cf-message"></p>
+            </div>
+            <input type="hidden" name="_subject" value="New message from borrowedorange.github.io">
+            <input type="hidden" name="_template" value="table">
+            <div class="hp" aria-hidden="true">
+              <label for="cf-honey">Leave this field empty</label>
+              <input id="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-submit>Send message</button>
+              <p class="form-status" role="status" data-form-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer: drawing title block ============ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div class="tb-cell tb-wide">
+          <p class="tb-key">Drawn by</p>
+          <p class="tb-value tb-name">Talak Patel</p>
+        </div>
+        <div class="tb-cell">
+          <p class="tb-key">Location</p>
+          <p class="tb-value">Nairobi, Kenya <span class="local-time" data-local-time></span></p>
+        </div>
+        <div class="tb-cell">
+          <p class="tb-key">Revised</p>
+          <p class="tb-value"><time datetime="2026-12-09">9 December 2026</time></p>
+        </div>
+        <div class="tb-cell">
+          <p class="tb-key">Built with</p>
+          <p class="tb-value">Hand-written HTML, CSS and JavaScript. No framework, no trackers.</p>
+        </div>
+        <div class="tb-cell">
+          <p class="tb-key">Source</p>
+          <p class="tb-value"><a href="https://github.com/BorrowedOrange/BorrowedOrange.github.io" target="_blank" rel="noopener">BorrowedOrange on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+        <details class="tb-cell tb-boq" data-boq>
+          <summary>
+            <span class="tb-key">This page, measured in your browser</span>
+            <span class="tb-value" data-boq-summary>Open to see the bill of quantities</span>
+          </summary>
+          <table class="boq-table">
+            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Files</th><th scope="col" class="num">KB</th></tr></thead>
+            <tbody data-boq-body></tbody>
+            <tfoot data-boq-foot></tfoot>
+          </table>
+        </details>
+      </div>
+      <p class="copyright">© 2026 Talak Patel. Archivo typeface by Omnibus-Type, under the SIL Open Font License.</p>
+    </div>
+  </footer>
 </body>
 </html>

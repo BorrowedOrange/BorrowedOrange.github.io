@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found, Talak Patel</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="notfound">
+    <div class="wrap">
+      <a class="wordmark" href="/">Talak Patel</a>
+      <div class="notfound-sheet">
+        <div class="dim" aria-hidden="true">
+          <span class="dim-tick"></span><span class="dim-tick dim-tick-end"></span>
+          <span class="dim-label">nothing here to measure</span>
+        </div>
+        <h1 class="notfound-title">404</h1>
+        <p class="lede">This page isn't in the drawing set. The link may be out of date, or the address may have a typo.</p>
+        <a class="btn btn-primary" href="/">Go to the homepage</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
