@@ -257,7 +257,9 @@
       segment.style.setProperty('--s', at(from).toFixed(4));
       segment.style.setProperty('--e', at(toEdge).toFixed(4));
       const output = $('[data-duration]', segment);
-      if (output) output.textContent = duration(toWhole - from + 1); // inclusive, as on a CV
+      if (output && !segment.hasAttribute('data-keep-label')) {
+        output.textContent = duration(toWhole - from + 1); // inclusive, as on a CV
+      }
     });
 
     if (axis) {

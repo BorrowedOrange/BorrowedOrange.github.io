@@ -1731,13 +1731,13 @@ a:hover {
 
 .ts-plot {
   position: relative;
-  height: 96px;
+  height: 186px;
 }
 
 .ts-seg {
   position: absolute;
   top: 0;
-  bottom: 0;
+  height: 92px;
   left: calc(var(--s) * 100%);
   width: calc((var(--e) - var(--s)) * 100%);
 }
@@ -1762,6 +1762,16 @@ a:hover {
 
 .is-current .ts-bar {
   background: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* study runs on its own row, hatched, alongside the jobs */
+.ts-study {
+  top: 92px;
+}
+
+.ts-study .ts-bar {
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 6px);
   box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
@@ -1833,7 +1843,7 @@ a:hover {
 
 .ts-now {
   position: absolute;
-  top: -110px;
+  top: -196px;
   bottom: 0;
   border-left: 1.5px dashed var(--accent-line);
 }
